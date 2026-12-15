@@ -53,8 +53,8 @@ install_uv() {
     uv tool install --force --python 3.12 openhands==1.16.0
     # mini-swe-agent's litellm moves with the rest, but never to a release in
     # update_agents.py's BLOCKED (1.107.0 shipped a credential stealer).
-    uv tool install --force --python 3.12 mini-swe-agent==2.4.6 --with litellm==1.112.2
-    uv tool install --force --python 3.12 mistral-vibe==3.2.1
+    uv tool install --force --python 3.12 mini-swe-agent==2.4.6 --with litellm==1.113.4
+    uv tool install --force --python 3.12 mistral-vibe==3.2.3
 }
 
 # Standalone binaries, each pinned by version and SHA-256:
@@ -108,27 +108,27 @@ install_chanto() {
 }
 
 install_goose() {
-    [ "$plat" = win32-x64 ] && { win_install goose https://github.com/block/goose/releases/download/v1.62.0/goose-x86_64-pc-windows-msvc.zip 918cc14ba4c9c07683ee99492c2e0e0ea3d229c76fba359e8c4318bf64141207 goose.exe; return; }
+    [ "$plat" = win32-x64 ] && { win_install goose https://github.com/block/goose/releases/download/v1.63.0/goose-x86_64-pc-windows-msvc.zip 240be9523efb0ff7464435117fe97d96858ef52731aa6b96e81c50bb61809a3f goose.exe; return; }
     case "$plat" in
-        darwin-arm64) f=goose-aarch64-apple-darwin.tar.gz; sha=cf716ea1590822f5cd8481703d759d14867d7f78a91e23e2afe139b28b9ad79c ;;
-        darwin-x64) f=goose-x86_64-apple-darwin.tar.gz; sha=b755054736683fd4a32cac14510a755d78080210845610c550e551483f85825b ;;
-        linux-arm64) f=goose-aarch64-unknown-linux-gnu.tar.gz; sha=8e6a7b25c2ab982db8d6fde91f31f1e2d76ae80fb43ce3cb98f4ee9ecd8fbcd0 ;;
-        linux-x64) f=goose-x86_64-unknown-linux-gnu.tar.gz; sha=816785d30921e8aa116e4492461f53af9d4e5719e769ffeb6e031c8bb78148e2 ;;
+        darwin-arm64) f=goose-aarch64-apple-darwin.tar.gz; sha=853313024acb9430620321b9df012bb4de7fd11d62614e1b95012a86fe5563ca ;;
+        darwin-x64) f=goose-x86_64-apple-darwin.tar.gz; sha=6219342e264140578505d8d7e4758ed310bb1a2dcd4fea8023e445ac242a05f5 ;;
+        linux-arm64) f=goose-aarch64-unknown-linux-gnu.tar.gz; sha=7b86555205552bd91c17d5e27c57adff5b4202b88194a177500ab57c5d363958 ;;
+        linux-x64) f=goose-x86_64-unknown-linux-gnu.tar.gz; sha=8d193e48ebb5deb9fe8f1f151b49127d04c7cfa8d174beb9084ab0c7e7f0842e ;;
     esac
-    fetch "https://github.com/block/goose/releases/download/v1.62.0/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/block/goose/releases/download/v1.63.0/$f" "$dl/$f" "$sha"
     tar -xzf "$dl/$f" -C "$PREFIX/bin" ./goose
     chmod +x "$PREFIX/bin/goose"
 }
 
 install_opencode() {
-    [ "$plat" = win32-x64 ] && { win_install opencode https://github.com/sst/opencode/releases/download/v2.4.5/opencode-windows-x64-baseline.zip ed2ae9dc00d7f268bc96f456eb4d61297a0001a12d3eeaf87dd115bffc9bb0a8 opencode.exe; return; }
+    [ "$plat" = win32-x64 ] && { win_install opencode https://github.com/sst/opencode/releases/download/v2.5.1/opencode-windows-x64-baseline.zip 7549fd91f1acc23178238ff41863ebfd9f6d749f970cba26344e85271d4fd4f9 opencode.exe; return; }
     case "$plat" in
-        darwin-arm64) f=opencode-darwin-arm64.zip; sha=97077ee772f5ec5f6a5ab9c8365b1022c3fe83368f4aec83d38eb544dfb3400e ;;
-        darwin-x64) f=opencode-darwin-x64-baseline.zip; sha=c57a442a1ccc2a3e0a5c841710bbf056c2a1ded2478736a275b557cc71e29a9b ;;
-        linux-arm64) f=opencode-linux-arm64.tar.gz; sha=d9728b00903624972871c9c19d5c66a1851f8499d532c93666acf5a465454a5e ;;
-        linux-x64) f=opencode-linux-x64-baseline.tar.gz; sha=51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff ;;
+        darwin-arm64) f=opencode-darwin-arm64.zip; sha=f24bb17c7176a9064827b5098d953583aed4df89b01432ae99abfe3e6068e5ca ;;
+        darwin-x64) f=opencode-darwin-x64-baseline.zip; sha=7229c7d222331360dd647ec8adb158866a53f7ee8918dfecff12e72f1ca4b437 ;;
+        linux-arm64) f=opencode-linux-arm64.tar.gz; sha=6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372 ;;
+        linux-x64) f=opencode-linux-x64-baseline.tar.gz; sha=44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def ;;
     esac
-    fetch "https://github.com/sst/opencode/releases/download/v2.4.5/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/sst/opencode/releases/download/v2.5.1/$f" "$dl/$f" "$sha"
     case "$f" in
         *.zip) need unzip; unzip -o -q "$dl/$f" opencode -d "$PREFIX/bin" ;;
         *) tar -xzf "$dl/$f" -C "$PREFIX/bin" opencode ;;
@@ -164,14 +164,14 @@ PY
 # streamed download can hold ~15% more disk than its size, which size.py
 # would count.
 install_codewhale() {
-    [ "$plat" = win32-x64 ] && { win_install codewhale https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.4/codewhale-windows-x64.exe 9b779506b8600ed8fe05c661e2769bcce5166fa6a59179c07dcdb34fad053a93; return; }
+    [ "$plat" = win32-x64 ] && { win_install codewhale https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.5/codewhale-windows-x64.exe 61045c29b3d73ae6be5d847c37bdfef1ab995eb96544016cbb312892563440bc; return; }
     case "$plat" in
-        darwin-arm64) f=codewhale-macos-arm64; sha=1c4e654b4574f82504cb233e96501e7b4aaec0a82dfff07490f7472cb14e8891 ;;
-        darwin-x64) f=codewhale-macos-x64; sha=6a56fc354d2dd3a853a8eb768ccbac086b591796e33b673522ffa94c6434aa36 ;;
-        linux-arm64) f=codewhale-linux-arm64; sha=4e809350514e7eb161e121227eca4a3ef6c753d4685d697b66d0819a2a3844a2 ;;
-        linux-x64) f=codewhale-linux-x64; sha=81d82a15cec265ea72f76515f991ced07aa3fbe377aa3dfb53b70fe4ea30ce60 ;;
+        darwin-arm64) f=codewhale-macos-arm64; sha=1cc7c95ba05125a487394830fcfa1d201da273142446a49b8c87be1ce6be0da3 ;;
+        darwin-x64) f=codewhale-macos-x64; sha=9156a82aa0077d9a898f403daa8fef62afe731c6eea4f7370a1129ead88a6e7d ;;
+        linux-arm64) f=codewhale-linux-arm64; sha=3b65f6dd57e415ce2b5afffde5e9deecbe5954f81fc99465d4b4992241717844 ;;
+        linux-x64) f=codewhale-linux-x64; sha=a9ae6909ae9535b9b90352375f63967db8e82d135fc1f45b94d8d93d7425af5d ;;
     esac
-    fetch "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.4/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.5/$f" "$dl/$f" "$sha"
     rm -f "$PREFIX/bin/codewhale"
     cat "$dl/$f" > "$PREFIX/bin/codewhale"
     rm -f "$dl/$f"
@@ -181,12 +181,12 @@ install_codewhale() {
 # The standard build (the release also has a smaller `zerostack-lite`).
 install_zerostack() {
     case "$plat" in
-        darwin-arm64) f=zerostack-aarch64-apple-darwin.tar.gz; sha=c327c4015bb7469ab96519a1377a26f50529c2ec3d6a7d11aa512c40770d29b0 ;;
-        darwin-x64) f=zerostack-x86_64-apple-darwin.tar.gz; sha=09493ff6f1f274fe89f2371e80f6878ae4d87fdc19d37b3ab7978a9c2611bac7 ;;
-        linux-arm64) f=zerostack-aarch64-unknown-linux-gnu.tar.gz; sha=a46b8637fa9445063bbeafcb341172660157fbe96c29847de12bffa5b3b68524 ;;
-        linux-x64) f=zerostack-x86_64-unknown-linux-gnu.tar.gz; sha=e8503e6dfc62a8d20aae269427987f3c164d65c023e7b070371b80344cfa89eb ;;
+        darwin-arm64) f=zerostack-aarch64-apple-darwin.tar.gz; sha=3e4a88573d5a2202ff0a01555e9088c0fa6efe349b6c72c4b1378c0d16426551 ;;
+        darwin-x64) f=zerostack-x86_64-apple-darwin.tar.gz; sha=716d6ebc406dc2e0599e05acf9a2dced6367940eaec05b1b1b7612af2bb962ff ;;
+        linux-arm64) f=zerostack-aarch64-unknown-linux-gnu.tar.gz; sha=7745a97739960b0bce72379a5a016fa5447863c240574c2a7dff83cfa88c076f ;;
+        linux-x64) f=zerostack-x86_64-unknown-linux-gnu.tar.gz; sha=6cf357984ae5b42d05ef991814e31c31b93b4f8fadda76a511a0a3ee30e7560a ;;
     esac
-    fetch "https://github.com/gi-dellav/zerostack/releases/download/v1.8.5/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/gi-dellav/zerostack/releases/download/v1.8.7/$f" "$dl/$f" "$sha"
     tar -xzf "$dl/$f" -C "$PREFIX/bin" zerostack
     rm -f "$dl/$f"
     chmod +x "$PREFIX/bin/zerostack"
@@ -206,14 +206,14 @@ install_hax() {
 }
 
 install_jcode() {
-    [ "$plat" = win32-x64 ] && { win_install jcode https://github.com/1jehuang/jcode/releases/download/v1.4.0/jcode-windows-x86_64.exe ddedac1102d1ac3228ade85cef5ec6cf13e7b7e53b023b44f2617d27d052bb16; return; }
+    [ "$plat" = win32-x64 ] && { win_install jcode https://github.com/1jehuang/jcode/releases/download/v1.8.0/jcode-windows-x86_64.exe 281edb48ed564b2a2552664e6899c8393ed49b46420bc4046c71bde52eaccd79; return; }
     case "$plat" in
-        darwin-arm64) f=jcode-macos-aarch64.tar.gz; sha=72a78c88ec6607977ea5fd4dc51788374bcfb22e60c923d565168fa45dcd91ab ;;
-        darwin-x64) f=jcode-macos-x86_64.tar.gz; sha=5467d84e01a3d21c9fba735625d3af0e860ed3c9d034e272a0f3df97d3520a45 ;;
-        linux-arm64) f=jcode-linux-aarch64.tar.gz; sha=6bbbca23f3dfcb9a114a1afd3ab44f70b47dfe69aa4445ae6569baaac303fd97 ;;
-        linux-x64) f=jcode-linux-x86_64.tar.gz; sha=59d8ab3ecdf70b8153f6fb6672fb0fcf1c5839d21fb0ff385a020e8d7f73a247 ;;
+        darwin-arm64) f=jcode-macos-aarch64.tar.gz; sha=d68b6567605e5cd00991ba5368185fccabcf9b1674ccaac0d51f7753b843f6a8 ;;
+        darwin-x64) f=jcode-macos-x86_64.tar.gz; sha=4a505a0eea5810cd27558b24df078df7078ffbed8885d3cd0e99ab4262a09a6b ;;
+        linux-arm64) f=jcode-linux-aarch64.tar.gz; sha=e5ba173da29a2c0994d6a785363b84810975ac65480962e173ad9d983bc39332 ;;
+        linux-x64) f=jcode-linux-x86_64.tar.gz; sha=ae331d2f071e08ec1fc00423756c6523cf7c85a9c57f022025e7a813e2954042 ;;
     esac
-    fetch "https://github.com/1jehuang/jcode/releases/download/v1.4.0/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/1jehuang/jcode/releases/download/v1.8.0/$f" "$dl/$f" "$sha"
     mkdir -p "$dl/jcode" && tar -xzf "$dl/$f" -C "$dl/jcode"
     # On Linux the plain name is a launcher script for the .bin next to it (it
     # only adds its own folder to LD_LIBRARY_PATH; the archive has no libraries).
@@ -243,14 +243,14 @@ install_reasonix() {
 
 # oh-my-pi ships bare executables (a Bun single-file build).
 install_omp() {
-    [ "$plat" = win32-x64 ] && { win_install omp https://github.com/can1357/oh-my-pi/releases/download/v19.4.8/omp-windows-x64.exe fee4d51814abe5202e044805afa394a76aa06d031936a75c0fe07973e10778a7; return; }
+    [ "$plat" = win32-x64 ] && { win_install omp https://github.com/can1357/oh-my-pi/releases/download/v19.6.1/omp-windows-x64.exe 1404178962e67a778da5cbb4d83a4cae92e1e5cd56214caac8cd853fc1435107; return; }
     case "$plat" in
-        darwin-arm64) f=omp-darwin-arm64; sha=706f3b77302adad31dae1ea86581927aa5e8e89aae45bff6a0306b824d14960f ;;
-        darwin-x64) f=omp-darwin-x64; sha=589c8da41ad2fbb28c943522e66ef6d4c0de5ae57fb9a3fe3e91fe38d85ba391 ;;
-        linux-arm64) f=omp-linux-arm64; sha=d128c400158977a65a95f9de48f852ffd85e3d75ad96a3aa42c91acf4b3c0c7d ;;
-        linux-x64) f=omp-linux-x64; sha=b1e7f6ef160ff8db2795ea34086a4f147909baa7dc57752845edd3a5276b8631 ;;
+        darwin-arm64) f=omp-darwin-arm64; sha=3c29857a594fd5ebbc56520ca95e6d3ee6f2265733b3d557706e7f19e047a190 ;;
+        darwin-x64) f=omp-darwin-x64; sha=208a6abe1962e86157afaf136c40056ae4053bbe8b7231c316eee1552c3c6f3e ;;
+        linux-arm64) f=omp-linux-arm64; sha=c0c5c4c24bbfb9134e600f4514e52ed91bd5e86d2f45cb225aeac5272dc544a7 ;;
+        linux-x64) f=omp-linux-x64; sha=ce184ced5af38482d20be7ae5dabe8080ef175e30c1befe7cd6667887bd255a3 ;;
     esac
-    fetch "https://github.com/can1357/oh-my-pi/releases/download/v19.4.8/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/can1357/oh-my-pi/releases/download/v19.6.1/$f" "$dl/$f" "$sha"
     rm -f "$PREFIX/bin/omp"
     cat "$dl/$f" > "$PREFIX/bin/omp"
     rm -f "$dl/$f"
@@ -278,12 +278,12 @@ install_interpreter() {
 # fx ships a tarball per platform with its own .sha256 next to it.
 install_fx() {
     case "$plat" in
-        darwin-arm64) f=fx-macos-aarch64.tar.gz; sha=f37eea7eaf248f7a75765fc3f71be77bcfbc43eaef5cbe76d721dadb97479cfe ;;
-        darwin-x64) f=fx-macos-x86_64.tar.gz; sha=becc6f68d42ff20606cd783b72630287ab92bc6eef2d700ed39de17d52b7dd3e ;;
-        linux-arm64) f=fx-linux-aarch64.tar.gz; sha=432a343b7d0fb15dce454ab1e100401df1ee4f01fb1e689a64557e6b9a57ece5 ;;
-        linux-x64) f=fx-linux-x86_64.tar.gz; sha=e4912040c1fb2a1cda4162fd8f40fc66aa80a1a0a306af6332b5426bdcac99b6 ;;
+        darwin-arm64) f=fx-macos-aarch64.tar.gz; sha=b0a2a869349ddbbefd6d1002e2a80f14ee89ab9e9d4c310a400fbd6a23260b65 ;;
+        darwin-x64) f=fx-macos-x86_64.tar.gz; sha=d79075bcc168e15dcb79463dd4b067e1202809f927507f36f980a57962f76ec6 ;;
+        linux-arm64) f=fx-linux-aarch64.tar.gz; sha=cbe0e41a57e031d841f333a83ca18acc3dd0a33943ecbe91a428420a6adb72c8 ;;
+        linux-x64) f=fx-linux-x86_64.tar.gz; sha=20bd61ac3d0558344d540f114d05088fc9f9f4cfeacfed394e785c9ac5af684a ;;
     esac
-    fetch "https://github.com/vercel-labs/fx/releases/download/v0.0.18/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/vercel-labs/fx/releases/download/v0.0.20/$f" "$dl/$f" "$sha"
     mkdir -p "$dl/fx" && tar -xzf "$dl/$f" -C "$dl/fx" fx
     rm -f "$PREFIX/bin/fx"
     cat "$dl/fx/fx" > "$PREFIX/bin/fx"
@@ -296,14 +296,14 @@ install_fx() {
 # both of its origins, x.ai and its Google Cloud Storage bucket; the macOS
 # build is also signed by xAI (team 5Y6N3AJ54S).
 install_grok() {
-    [ "$plat" = win32-x64 ] && { win_install grok https://x.ai/cli/grok-1.0.104-windows-x86_64.exe 7c0bf422a27959e68bb6e9ef6edffe3320b75337b40d0f5b45996dc330ef1eb3; return; }
+    [ "$plat" = win32-x64 ] && { win_install grok https://x.ai/cli/grok-1.0.112-windows-x86_64.exe 9cd389579967435c9275ce39557fdd8d90bb297cc80e994468b01b5b3f0acb3f; return; }
     case "$plat" in
-        darwin-arm64) p=macos-aarch64; sha=c7e41cfa17ff46bc7098e52cb5f820fb29bac48e8e99b5aba245da1edc7a4a1b ;;
-        darwin-x64) p=macos-x86_64; sha=0296742c7293efc6565553421188e4045fed919481dfdbc229307416fc1ce641 ;;
-        linux-arm64) p=linux-aarch64; sha=001c0e0e1cafe59eebc10fee070037efe3df2b96484e50e502671c7f5a88391d ;;
-        linux-x64) p=linux-x86_64; sha=04d1d6192c3e9f0f3ae1b646444309d79e6fa9ec02bbcc7ba57f384b8d0406b1 ;;
+        darwin-arm64) p=macos-aarch64; sha=ac589c5944722f099731e54e6e8ed13964c87a84440efc97fe7a73105c04dbd0 ;;
+        darwin-x64) p=macos-x86_64; sha=7216ae4fbdde3ed0aac383c7857e672d4b2e1e2425b1b41038967cfe5b45d75b ;;
+        linux-arm64) p=linux-aarch64; sha=9c6df4f65f27989298260b52bc206404472b2b878b803cf094115fbac07b9d27 ;;
+        linux-x64) p=linux-x86_64; sha=ceafd11e39f97a608b7ff467bc7830a4f2102ae5ca2465445f032c12e2233145 ;;
     esac
-    fetch "https://x.ai/cli/grok-1.0.104-$p" "$dl/grok" "$sha"
+    fetch "https://x.ai/cli/grok-1.0.112-$p" "$dl/grok" "$sha"
     rm -f "$PREFIX/bin/grok"
     cat "$dl/grok" > "$PREFIX/bin/grok"
     rm -f "$dl/grok"
