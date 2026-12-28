@@ -53,8 +53,8 @@ install_uv() {
     uv tool install --force --python 3.12 openhands==1.16.0
     # mini-swe-agent's litellm moves with the rest, but never to a release in
     # update_agents.py's BLOCKED (1.107.0 shipped a credential stealer).
-    uv tool install --force --python 3.12 mini-swe-agent==3.1.0 --with litellm==1.114.2
-    uv tool install --force --python 3.12 mistral-vibe==3.2.7
+    uv tool install --force --python 3.12 mini-swe-agent==3.1.0 --with litellm==1.115.1
+    uv tool install --force --python 3.12 mistral-vibe==3.2.9
 }
 
 # Standalone binaries, each pinned by version and SHA-256:
@@ -121,14 +121,14 @@ install_goose() {
 }
 
 install_opencode() {
-    [ "$plat" = win32-x64 ] && { win_install opencode https://github.com/sst/opencode/releases/download/v2.6.6/opencode-windows-x64-baseline.zip 54bb4740b05b2be103e7dfaea15add8069a36eeffd4c3fbb940a69c2f1a0fa15 opencode.exe; return; }
+    [ "$plat" = win32-x64 ] && { win_install opencode https://github.com/sst/opencode/releases/download/v2.6.7/opencode-windows-x64-baseline.zip 3c983d26dba540fd984ba5c49af219ac5dc59067ee45ed3b293e500b6dbd3ea6 opencode.exe; return; }
     case "$plat" in
-        darwin-arm64) f=opencode-darwin-arm64.zip; sha=bb743972e90a818371c432e7076646b7fb2872b94c8b3ebd31717de4c636253d ;;
-        darwin-x64) f=opencode-darwin-x64-baseline.zip; sha=49824b8285542ca3fa1650b0292ac67cc907b7b8371fa81c910281db9573043f ;;
-        linux-arm64) f=opencode-linux-arm64.tar.gz; sha=503b9673ef2d38ff0ac9253388b9eb51a239d7d11af2fc8388d9872e0a67bba2 ;;
-        linux-x64) f=opencode-linux-x64-baseline.tar.gz; sha=66c939505a2f03124afbe472501be419ab12c41458563ae09932c8bc6aa5072e ;;
+        darwin-arm64) f=opencode-darwin-arm64.zip; sha=d9e33dc8611784f98bfdf290a43fa3cd08c6c3da81e241bea583fe09c728ce51 ;;
+        darwin-x64) f=opencode-darwin-x64-baseline.zip; sha=f903b6fc3554c1531b8425da925681b14f29a489ca35858851731ed85d7754f1 ;;
+        linux-arm64) f=opencode-linux-arm64.tar.gz; sha=0dfa90d9c80b232d017b6d14432306e47ed491eb9e99efdf2a8c2b4e261ee184 ;;
+        linux-x64) f=opencode-linux-x64-baseline.tar.gz; sha=528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217 ;;
     esac
-    fetch "https://github.com/sst/opencode/releases/download/v2.6.6/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/sst/opencode/releases/download/v2.6.7/$f" "$dl/$f" "$sha"
     case "$f" in
         *.zip) need unzip; unzip -o -q "$dl/$f" opencode -d "$PREFIX/bin" ;;
         *) tar -xzf "$dl/$f" -C "$PREFIX/bin" opencode ;;
@@ -194,26 +194,26 @@ install_zerostack() {
 
 install_hax() {
     case "$plat" in
-        darwin-arm64) f=hax-0.7.0-macos-arm64.tar.gz; sha=98ae064d6d518992df0ad01eba1315bfaab8a7e3245cd5e312aa49b979159cc9 ;;
-        linux-arm64) f=hax-0.7.0-linux-aarch64.tar.gz; sha=57714f4ac1df31232e3e77bea97ccd6c9149ea19a3ea69270f24ef4f5d22b122 ;;
-        linux-x64) f=hax-0.7.0-linux-x86_64.tar.gz; sha=970183b80f1e7e8d2d4f8d9905234f415deb21cc80f111fbb5cc85bb9575fa3e ;;
-        *) echo "warning: hax 0.7.0 has no $plat build; skipping it" >&2; return 0 ;;
+        darwin-arm64) f=hax-0.8.0-macos-arm64.tar.gz; sha=46b3850d4390e4533991c5dd1a6c9c9b0f9a0c56be9c626bd0d4556e953f9ecc ;;
+        linux-arm64) f=hax-0.8.0-linux-aarch64.tar.gz; sha=423b7cf91f7ec82dc41d44bde0778a62aad182bce6b634b3f60d474586f0a087 ;;
+        linux-x64) f=hax-0.8.0-linux-x86_64.tar.gz; sha=fd8a2f234a92715f872e977abfc5a17bfc9a7b07c7125bd3aa7d7c6208f012e4 ;;
+        *) echo "warning: hax 0.8.0 has no $plat build; skipping it" >&2; return 0 ;;
     esac
-    fetch "https://github.com/OleksandrChekhovskyi/hax/releases/download/v0.7.0/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/OleksandrChekhovskyi/hax/releases/download/v0.8.0/$f" "$dl/$f" "$sha"
     tar -xzf "$dl/$f" -C "$PREFIX/bin" hax
     rm -f "$dl/$f"
     chmod +x "$PREFIX/bin/hax"
 }
 
 install_jcode() {
-    [ "$plat" = win32-x64 ] && { win_install jcode https://github.com/1jehuang/jcode/releases/download/v1.11.7/jcode-windows-x86_64.exe 443edd98d1b571286c852f154462d040dbdde250e172370c89a166b92804a0d5; return; }
+    [ "$plat" = win32-x64 ] && { win_install jcode https://github.com/1jehuang/jcode/releases/download/v1.12.0/jcode-windows-x86_64.exe 720f537ff0061a99f62a7ffe744adeb71f1dff0ff98c0bf1462b0bc4562780c9; return; }
     case "$plat" in
-        darwin-arm64) f=jcode-macos-aarch64.tar.gz; sha=1e22ff92826da8984265ff16d21d7a068be12f999f6e30d1ff968f2c2ec5d6b8 ;;
-        darwin-x64) f=jcode-macos-x86_64.tar.gz; sha=8de9809338f791dedfc73f5ee86f9a558bba59bfe8dc2f722917e63cc190a790 ;;
-        linux-arm64) f=jcode-linux-aarch64.tar.gz; sha=9345b28ede59b6154555aef2675e0eeb6ec3a06499d490b71db3fe79c5c7b03e ;;
-        linux-x64) f=jcode-linux-x86_64.tar.gz; sha=b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f ;;
+        darwin-arm64) f=jcode-macos-aarch64.tar.gz; sha=0ee295170a89f360545a2f9a1739d998ee15b961e8194d2cdc9c26e25c53f72f ;;
+        darwin-x64) f=jcode-macos-x86_64.tar.gz; sha=8ced039416761bf68ae978d6331644d9c591cec2066b16be73e9f7119dc71723 ;;
+        linux-arm64) f=jcode-linux-aarch64.tar.gz; sha=d0d1c5ad8aaac87e3827af256b274660895ebfa22010d01f45d39e151528bf19 ;;
+        linux-x64) f=jcode-linux-x86_64.tar.gz; sha=eef849b09705cf414eb81b6ebda7458caa5500c48113cda91393c6e053f4dc3c ;;
     esac
-    fetch "https://github.com/1jehuang/jcode/releases/download/v1.11.7/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/1jehuang/jcode/releases/download/v1.12.0/$f" "$dl/$f" "$sha"
     mkdir -p "$dl/jcode" && tar -xzf "$dl/$f" -C "$dl/jcode"
     # On Linux the plain name is a launcher script for the .bin next to it (it
     # only adds its own folder to LD_LIBRARY_PATH; the archive has no libraries).
@@ -243,14 +243,14 @@ install_reasonix() {
 
 # oh-my-pi ships bare executables (a Bun single-file build).
 install_omp() {
-    [ "$plat" = win32-x64 ] && { win_install omp https://github.com/can1357/oh-my-pi/releases/download/v19.8.6/omp-windows-x64.exe df3327b436108b90d11378649e090e998211ba2cedc081797779fefa92060d97; return; }
+    [ "$plat" = win32-x64 ] && { win_install omp https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-windows-x64.exe 4103503674124de00921c4c003d446497a62d29d1c918a4d4cdb55012ae43723; return; }
     case "$plat" in
-        darwin-arm64) f=omp-darwin-arm64; sha=de4fa2003e334dcf82eaef09349a62117fb0d822e4d280b785dfa7560f52e26f ;;
-        darwin-x64) f=omp-darwin-x64; sha=cd9315fb929cfd2028ce9e1538c92184465e6e3fe5ab3b2b8e8ea944f9bc658e ;;
-        linux-arm64) f=omp-linux-arm64; sha=f10129bb10f23627e532d045ea83163c5e6d02ed6d9c2579377f43488cc2f1db ;;
-        linux-x64) f=omp-linux-x64; sha=db61442cb892ff15771242432255121a56adc16f8204dbe0f4fd8dc042e36d14 ;;
+        darwin-arm64) f=omp-darwin-arm64; sha=248c61b5bb3945ded2bfaff37756dbcbd454532b5ccd2150d0c9248c5fe1a19f ;;
+        darwin-x64) f=omp-darwin-x64; sha=29d9432bb19aabbf037247552894248057bd0da875f2a98190a38832f34b17ce ;;
+        linux-arm64) f=omp-linux-arm64; sha=e5138fbdd53e5c2a2111fe041ee80d3ab764aa31f79322c5c3f5caf97c2cc933 ;;
+        linux-x64) f=omp-linux-x64; sha=22128f20eaf1b28b6970877548485120ce33061d40ef842622f4d532785d0b4e ;;
     esac
-    fetch "https://github.com/can1357/oh-my-pi/releases/download/v19.8.6/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/$f" "$dl/$f" "$sha"
     rm -f "$PREFIX/bin/omp"
     cat "$dl/$f" > "$PREFIX/bin/omp"
     rm -f "$dl/$f"
