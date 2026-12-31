@@ -53,12 +53,12 @@ install_uv() {
     uv tool install --force --python 3.12 openhands==1.16.0
     # mini-swe-agent's litellm moves with the rest, but never to a release in
     # update_agents.py's BLOCKED (1.107.0 shipped a credential stealer).
-    uv tool install --force --python 3.12 mini-swe-agent==3.1.0 --with litellm==1.115.1
-    uv tool install --force --python 3.12 mistral-vibe==3.2.9
+    uv tool install --force --python 3.12 mini-swe-agent==3.1.0 --with litellm==1.116.0
+    uv tool install --force --python 3.12 mistral-vibe==3.2.10
 }
 
 # Standalone binaries, each pinned by version and SHA-256:
-#   Chanto 0.1.30 (checksums from the release's signed SHA256SUMS);
+#   Chanto 0.1.31 (checksums from the release's signed SHA256SUMS);
 #   the rest move to their latest releases through update_agents.py: GitHub
 #   ones with each file's checksum from GitHub's own SHA-256 digest (opencode
 #   too, from its GitHub releases), and Grok Build when x.ai and its Cloud
@@ -88,15 +88,15 @@ bin_setup() {
     mkdir -p "$dl" "$PREFIX/bin"
 }
 
-CHANTO_VERSION=0.1.30
+CHANTO_VERSION=0.1.31
 
 install_chanto() {
-    [ "$plat" = win32-x64 ] && { win_install chanto "https://github.com/chanto-sh/chanto/releases/download/v$CHANTO_VERSION/chanto-v$CHANTO_VERSION-x86_64-pc-windows-msvc.zip" df24d18c432e15b7087a1c71097cfb470c0ab34a9788175c34e27ac6da8305e3 chanto.exe; return; }
+    [ "$plat" = win32-x64 ] && { win_install chanto "https://github.com/chanto-sh/chanto/releases/download/v$CHANTO_VERSION/chanto-v$CHANTO_VERSION-x86_64-pc-windows-msvc.zip" e2ee6d0c1163d4ef5129c4691057ef8f8c7152803066857d4b096a1267429dc1 chanto.exe; return; }
     case "$plat" in
-        darwin-arm64) t=aarch64-apple-darwin; sha=bb55ee8f5bbe23b3b1e5f4fc133b51c3979aeaf02bada9c9a4578bb2454ce3e8 ;;
-        darwin-x64) t=x86_64-apple-darwin; sha=beb48c5fc0abfa070f5c2ac8fb9c006d6354f7bd34e609c0c08754ac0e4ba925 ;;
-        linux-arm64) t=aarch64-unknown-linux-musl; sha=96c20190707d410161a65e32f9180bfbd59284c181a136c66a04980a028f1fd0 ;;
-        linux-x64) t=x86_64-unknown-linux-musl; sha=47845db5aea559bad619a7062f17a18409d8ad80d12e0d3a60c09d742d96c14b ;;
+        darwin-arm64) t=aarch64-apple-darwin; sha=cf75ae35b5447b857843f63eaa6280cc98a9538175b04767f1df75031fca772e ;;
+        darwin-x64) t=x86_64-apple-darwin; sha=cdba5f75a01474ff2ae3b133db32b5dfaf18f049d99973302e34c16ddcdf7a6c ;;
+        linux-arm64) t=aarch64-unknown-linux-musl; sha=0b6c6316356dca485d52fe5fc6fa125a2d118d61ae094e42d35dca7ce653e3c4 ;;
+        linux-x64) t=x86_64-unknown-linux-musl; sha=c59fb4f1b30c4fb7ebb081508b720d71b359de2864bc24e469570b92a139bb21 ;;
     esac
     f=chanto-v$CHANTO_VERSION-$t.tar.gz
     fetch "https://github.com/chanto-sh/chanto/releases/download/v$CHANTO_VERSION/$f" "$dl/$f" "$sha"
@@ -121,14 +121,14 @@ install_goose() {
 }
 
 install_opencode() {
-    [ "$plat" = win32-x64 ] && { win_install opencode https://github.com/sst/opencode/releases/download/v2.6.7/opencode-windows-x64-baseline.zip 3c983d26dba540fd984ba5c49af219ac5dc59067ee45ed3b293e500b6dbd3ea6 opencode.exe; return; }
+    [ "$plat" = win32-x64 ] && { win_install opencode https://github.com/sst/opencode/releases/download/v2.7.0/opencode-windows-x64-baseline.zip 1f908035437f885563af1c1613b9f23d6bb88b10ce758acf3b1bc6666700b469 opencode.exe; return; }
     case "$plat" in
-        darwin-arm64) f=opencode-darwin-arm64.zip; sha=d9e33dc8611784f98bfdf290a43fa3cd08c6c3da81e241bea583fe09c728ce51 ;;
-        darwin-x64) f=opencode-darwin-x64-baseline.zip; sha=f903b6fc3554c1531b8425da925681b14f29a489ca35858851731ed85d7754f1 ;;
-        linux-arm64) f=opencode-linux-arm64.tar.gz; sha=0dfa90d9c80b232d017b6d14432306e47ed491eb9e99efdf2a8c2b4e261ee184 ;;
-        linux-x64) f=opencode-linux-x64-baseline.tar.gz; sha=528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217 ;;
+        darwin-arm64) f=opencode-darwin-arm64.zip; sha=241b846a3008c6b5ca091f50d9cedcfcebd21b298d51e9b83c451bb2821a055c ;;
+        darwin-x64) f=opencode-darwin-x64-baseline.zip; sha=9bcce90660ab5f1e95e255d6f4fb7c4eaabfbd521fedd701e72d24b6bfa5c2bd ;;
+        linux-arm64) f=opencode-linux-arm64.tar.gz; sha=15ed34ebf68256a86b808ccbd99d32e9ab654186487c06d8199acb662edb498a ;;
+        linux-x64) f=opencode-linux-x64-baseline.tar.gz; sha=da3079ad0a80fa2c4c751ac5a14e1d6f7877f2529cbc417a039fe563e7171c60 ;;
     esac
-    fetch "https://github.com/sst/opencode/releases/download/v2.6.7/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/sst/opencode/releases/download/v2.7.0/$f" "$dl/$f" "$sha"
     case "$f" in
         *.zip) need unzip; unzip -o -q "$dl/$f" opencode -d "$PREFIX/bin" ;;
         *) tar -xzf "$dl/$f" -C "$PREFIX/bin" opencode ;;
@@ -164,14 +164,14 @@ PY
 # streamed download can hold ~15% more disk than its size, which size.py
 # would count.
 install_codewhale() {
-    [ "$plat" = win32-x64 ] && { win_install codewhale https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.5/codewhale-windows-x64.exe 61045c29b3d73ae6be5d847c37bdfef1ab995eb96544016cbb312892563440bc; return; }
+    [ "$plat" = win32-x64 ] && { win_install codewhale https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.6/codewhale-windows-x64.exe 4ac36d357a3d1eea2f6aff76c82ebcc131f41332b8775e82dec4ea3f9d5efa1e; return; }
     case "$plat" in
-        darwin-arm64) f=codewhale-macos-arm64; sha=1cc7c95ba05125a487394830fcfa1d201da273142446a49b8c87be1ce6be0da3 ;;
-        darwin-x64) f=codewhale-macos-x64; sha=9156a82aa0077d9a898f403daa8fef62afe731c6eea4f7370a1129ead88a6e7d ;;
-        linux-arm64) f=codewhale-linux-arm64; sha=3b65f6dd57e415ce2b5afffde5e9deecbe5954f81fc99465d4b4992241717844 ;;
-        linux-x64) f=codewhale-linux-x64; sha=a9ae6909ae9535b9b90352375f63967db8e82d135fc1f45b94d8d93d7425af5d ;;
+        darwin-arm64) f=codewhale-macos-arm64; sha=b685da59cb9c5619e5f2c339e3c76ea2500f42db1943b1329d8892c71fc12795 ;;
+        darwin-x64) f=codewhale-macos-x64; sha=3d6fc863553bc08e2ee498187be651c0b44a897458bedb7f39d8bfcdc57da720 ;;
+        linux-arm64) f=codewhale-linux-arm64; sha=ad7e19e1668f8953dea1b8ea4aeec811b823a1d3d2136aa1cab9e30919b10ff1 ;;
+        linux-x64) f=codewhale-linux-x64; sha=f36d4e2d3812c89e74634754a62f173df7cbbfda19a88aea21d6d58ce006d3fd ;;
     esac
-    fetch "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.5/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.6/$f" "$dl/$f" "$sha"
     rm -f "$PREFIX/bin/codewhale"
     cat "$dl/$f" > "$PREFIX/bin/codewhale"
     rm -f "$dl/$f"
@@ -243,14 +243,14 @@ install_reasonix() {
 
 # oh-my-pi ships bare executables (a Bun single-file build).
 install_omp() {
-    [ "$plat" = win32-x64 ] && { win_install omp https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-windows-x64.exe 4103503674124de00921c4c003d446497a62d29d1c918a4d4cdb55012ae43723; return; }
+    [ "$plat" = win32-x64 ] && { win_install omp https://github.com/can1357/oh-my-pi/releases/download/v19.9.1/omp-windows-x64.exe 5321ed6bc0b3b83a5ee5bbc5fe780cfdbad949507b4f4561856731db1f6e8877; return; }
     case "$plat" in
-        darwin-arm64) f=omp-darwin-arm64; sha=248c61b5bb3945ded2bfaff37756dbcbd454532b5ccd2150d0c9248c5fe1a19f ;;
-        darwin-x64) f=omp-darwin-x64; sha=29d9432bb19aabbf037247552894248057bd0da875f2a98190a38832f34b17ce ;;
-        linux-arm64) f=omp-linux-arm64; sha=e5138fbdd53e5c2a2111fe041ee80d3ab764aa31f79322c5c3f5caf97c2cc933 ;;
-        linux-x64) f=omp-linux-x64; sha=22128f20eaf1b28b6970877548485120ce33061d40ef842622f4d532785d0b4e ;;
+        darwin-arm64) f=omp-darwin-arm64; sha=a4653c878286426d75613f17f7892c5012c99b59ff10eed4fb3712443b6a0a7f ;;
+        darwin-x64) f=omp-darwin-x64; sha=bf664885052c0990e4ef745e8f2a754915c9f39a47ed46c7bff77cbc8f2b50b3 ;;
+        linux-arm64) f=omp-linux-arm64; sha=6ad67c90cc729bf432d5d9242c2d217c026f56b1929c85dedddc5e66221ebb86 ;;
+        linux-x64) f=omp-linux-x64; sha=5a6c34dd6c44b823592db6e1d01814e6faa1350ca3789dbe800abf4ff6ea6e46 ;;
     esac
-    fetch "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/$f" "$dl/$f" "$sha"
+    fetch "https://github.com/can1357/oh-my-pi/releases/download/v19.9.1/$f" "$dl/$f" "$sha"
     rm -f "$PREFIX/bin/omp"
     cat "$dl/$f" > "$PREFIX/bin/omp"
     rm -f "$dl/$f"
@@ -296,14 +296,14 @@ install_fx() {
 # both of its origins, x.ai and its Google Cloud Storage bucket; the macOS
 # build is also signed by xAI (team 5Y6N3AJ54S).
 install_grok() {
-    [ "$plat" = win32-x64 ] && { win_install grok https://x.ai/cli/grok-1.0.116-windows-x86_64.exe e99f48bc783ee5e0e1f07bb8be2b2501b95f51a877d8b62f21669f4a05940310; return; }
+    [ "$plat" = win32-x64 ] && { win_install grok https://x.ai/cli/grok-1.0.122-windows-x86_64.exe 6f6a4f4ecf60f426ebfdc92591b5dbdcb252430b3a52455b986bcfdc29b58d93; return; }
     case "$plat" in
-        darwin-arm64) p=macos-aarch64; sha=f9a61bb280d4f9995055986ff31d7f802fd4877d65fd4082e12a98c87d6e080f ;;
-        darwin-x64) p=macos-x86_64; sha=c45c677101be90cc6880560342a3bd8de07d7b4672ca94e06f07e08665d8c946 ;;
-        linux-arm64) p=linux-aarch64; sha=a6ca2d0d93579b4f035037e791e0c2079929a4c905ce61a6fe037ce82636f07c ;;
-        linux-x64) p=linux-x86_64; sha=96b7d436d7405eb8b4da5ad5fd9f97c900b8d63175682aa41db119a5ec1c29c0 ;;
+        darwin-arm64) p=macos-aarch64; sha=0a819a8818d0fa17c3bba861eb733e4d92998730af2c786bd9e616bd8501fd39 ;;
+        darwin-x64) p=macos-x86_64; sha=0453c9648c78f7a2086efa285fe753661580801bbd5cf315abc6647baf565285 ;;
+        linux-arm64) p=linux-aarch64; sha=2c57d898e74b9fb4628ed68cae197c8d7bf791414f3b3e541bb082f454167296 ;;
+        linux-x64) p=linux-x86_64; sha=a13cf78925562bfd98517f272675d735f6881b4983ca40862bc89dee8f9e87f3 ;;
     esac
-    fetch "https://x.ai/cli/grok-1.0.116-$p" "$dl/grok" "$sha"
+    fetch "https://x.ai/cli/grok-1.0.122-$p" "$dl/grok" "$sha"
     rm -f "$PREFIX/bin/grok"
     cat "$dl/grok" > "$PREFIX/bin/grok"
     rm -f "$dl/grok"
