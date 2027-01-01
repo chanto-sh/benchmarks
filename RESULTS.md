@@ -24,41 +24,41 @@ tables with SWE-bench tasks (phase 2 of the optimization A/B and the mixed hard
 set) were measured the same way. The overhead numbers use a mock model and no
 tasks, so isolation doesn't affect them.
 
-## Overhead: 20 agents, startup and per turn, mock model (December 28)
+## Overhead: 20 agents, startup and per turn, mock model (January 1)
 
-Measured December 28, 2026 by the [reproduce workflow, run 52340222791](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791)
+Measured January 1, 2027 by the [reproduce workflow, run 53057739174](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174)
 on GitHub's own runners: `python3 reproduce.py`, the 20
 coding agents with at least 5,000 GitHub stars, each run 10 times; the table
 shows medians. Each number is in the summary of that run, under its OS.
 
 - **macOS**: `macos-latest`, Apple M1 (Virtual), 3 cores, 7 GB RAM, macOS (Darwin 25.6.0), arm64
-- **Linux**: `ubuntu-latest`, AMD EPYC 9V74, 4 cores, 16 GB RAM, Linux 7.0 (Azure), x86_64
+- **Linux**: `ubuntu-latest`, Intel Xeon 6975P-C, 4 cores, 15 GB RAM, Linux 7.0 (Aws), x86_64
 - **Windows**: `windows-latest`, AMD EPYC 7763, 4 cores, 16 GB RAM, Windows Server 2025, AMD64
 
-Versions: Chanto 0.1.30; Aider 0.86.2; Claude Code 2.1.358; Codewhale 0.10.5; Codex 0.180.0; Continue CLI 1.5.47; Crush 1.2.1; DeepSeek-Reasonix 2.61.0; Forge 2.13.21; Gemini CLI 0.74.1; Goose 1.64.0; Grok Build 1.0.116; jcode 1.12.0; Kilo Code 7.11.3; Mistral Vibe 3.2.9; oh-my-pi 19.8.15; Open Interpreter 0.0.71; opencode 2.6.7; Pi 1.12.0; Qwen Code 0.33.1. The model is a local mock (`stressmock.py`), not a real one.
+Versions: Chanto 0.1.31; Aider 0.86.2; Claude Code 2.1.358; Codewhale 0.10.6; Codex 0.180.0; Continue CLI 1.5.47; Crush 1.2.1; DeepSeek-Reasonix 2.61.0; Forge 2.13.21; Gemini CLI 0.74.1; Goose 1.64.0; Grok Build 1.0.122; jcode 1.12.0; Kilo Code 7.11.3; Mistral Vibe 3.2.10; oh-my-pi 19.9.1; Open Interpreter 0.0.71; opencode 2.7.0; Pi 1.12.0; Qwen Code 0.35.1. The model is a local mock (`stressmock.py`), not a real one.
 
-| agent | runtime | startup ms, [macOS](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161906266575) | [Linux](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161882011759) | [Windows](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161882012024) | CPU ms/turn, [macOS](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161906266575) | [Linux](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161882011759) | [Windows](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161882012024) | peak MB, [macOS](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161906266575) | [Linux](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161882011759) | [Windows](https://github.com/chanto-sh/benchmarks/actions/runs/52340222791#summary-161882012024) | install MB, macOS / Linux / Windows |
+| agent | runtime | startup ms, [macOS](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258353) | [Linux](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258296) | [Windows](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258322) | CPU ms/turn, [macOS](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258353) | [Linux](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258296) | [Windows](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258322) | peak MB, [macOS](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258353) | [Linux](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258296) | [Windows](https://github.com/chanto-sh/benchmarks/actions/runs/53057739174#summary-164295258322) | install MB, macOS / Linux / Windows |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| **Chanto** | Rust | **12** | **10** | **39** | **1.6** | **2.2** | **5.1** | **18** | **24** | **17** | 26 / 29 / 35 |
-| jcode | Rust | 168 | 32 | 109 | 9.8 | 4.7 | 11.7 | 47 | 77 | 29 | 171 / 160 / 170 |
-| Grok Build | Rust | 423 | 624 | 625 | 12.6 | 5.6 | 24.6 | 116 | 252 | 63 | 198 / 218 / 197 |
-| Goose | Rust | 331 | 438 | 695 | 11.8 | 8.4 | 20.5 | 191 | 167 | 110 | 182 / 214 / 175 |
-| Pi | Node | 487 | 366 | 688 | 11.3 | 10.0 | 10.2 | 181 | 162 | 142 | 174 / 180 / 126 |
-| Crush | Go | 277 | 234 | 859 | 11.8 | 10.3 | 13.5 | 180 | 181 | 143 | 152 / 154 / 155 |
-| Forge | Rust | 203 | 193 | 812 | 11.7 | 10.7 | 20.3 | 87 | 81 | 87 | 111 / 131 / 98 |
-| Codewhale | Rust | 632 | 194 | 1891 | 19.4 | 10.8 | 29.9 | 170 | 335 | 162 | 138 / 168 / 213 |
-| oh-my-pi | Bun | 719 | 637 | 1102 | 20.7 | 11.4 | 33.6 | 328 | 385 | 316 | 364 / 390 / 390 |
-| DeepSeek-Reasonix | Go | 280 | 167 | 828 | 11.7 | 14.3 | 17.4 | 73 | 81 | 67 | 49 / 53 / 58 |
-| Claude Code | Node | 253 | 133 | 484 | 21.5 | 16.7 | 29.3 | 176 | 172 | 155 | 340 / 327 / 329 |
-| Gemini CLI | Node | 1862 | 1953 | 3531 | 24.7 | 21.7 | 37.7 | 500 | 471 | 389 | 128 / 129 / 135 |
-| Qwen Code | Node | 1821 | 1568 | 4914 | 21.7 | 26.2 | 50.1 | 235 | 236 | 436 | 307 / 348 / 226 |
-| Mistral Vibe | Python | 3317 | 2647 | 4914 | 48.4 | 31.2 | 61.9 | 277 | 275 | 268 | 314 / 514 / 300 |
-| Continue CLI | Node | 1218 | 1214 | 1891 | 49.0 | 45.7 | 73.2 | 335 | 308 | 222 | 83 / 84 / 86 |
-| Open Interpreter | Rust | 103 | 109 | 180 | 21.5 | 46.4 | 594.3 | 97 | 308 | 150 | 251 / 299 / 340 |
-| opencode | Bun | 1683 | 2169 | 2805 | 41.0 | 48.2 | 65.2 | 514 | 490 | 475 | 235 / 271 / 273 |
-| Codex | Rust | 322 | 522 | 539 | 32.8 | 70.9 | 643.6 | 155 | 262 | 207 | 389 / 437 / 515 |
-| Kilo Code | Node | 8589 | 7991 | 11484 | 120.3 | 121.5 | 265.2 | 976 | 932 | 826 | 404 / 760 / 703 |
-| Aider | Python | 3697 | 3094 | 4992 | 193.6 | 145.6 | 193.5 | 337 | 321 | 293 | 690 / 606 / 525 |
+| **Chanto** | Rust | **17** | **8** | **47** | **1.9** | **2.1** | **4.7** | **18** | **24** | **17** | 26 / 29 / 35 |
+| jcode | Rust | 155 | 32 | 109 | 8.9 | 4.3 | 13.3 | 46 | 79 | 29 | 171 / 160 / 170 |
+| Grok Build | Rust | 373 | 478 | 711 | 10.7 | 5.3 | 25.4 | 120 | 283 | 68 | 229 / 240 / 217 |
+| Goose | Rust | 342 | 343 | 680 | 9.4 | 7.9 | 22.1 | 195 | 176 | 110 | 182 / 214 / 175 |
+| Pi | Node | 388 | 373 | 695 | 9.5 | 7.9 | 12.1 | 181 | 164 | 140 | 174 / 180 / 126 |
+| Crush | Go | 228 | 203 | 766 | 10.6 | 8.2 | 13.9 | 178 | 181 | 142 | 152 / 154 / 155 |
+| Forge | Rust | 185 | 147 | 828 | 11.7 | 9.1 | 19.1 | 86 | 80 | 84 | 111 / 131 / 98 |
+| oh-my-pi | Bun | 697 | 622 | 1258 | 11.4 | 9.4 | 18.9 | 306 | 391 | 269 | 368 / 394 / 394 |
+| DeepSeek-Reasonix | Go | 206 | 106 | 828 | 11.0 | 13.9 | 17.0 | 72 | 81 | 68 | 49 / 53 / 58 |
+| Codewhale | Rust | 505 | 269 | 1969 | 36.9 | 14.6 | 19.5 | 245 | 386 | 244 | 151 / 183 / 232 |
+| Claude Code | Node | 212 | 119 | 492 | 21.7 | 15.5 | 29.3 | 174 | 172 | 155 | 340 / 327 / 329 |
+| Gemini CLI | Node | 2164 | 1749 | 3469 | 23.7 | 20.8 | 36.3 | 501 | 472 | 383 | 128 / 129 / 135 |
+| Mistral Vibe | Python | 2660 | 2392 | 4945 | 52.9 | 31.7 | 73.2 | 278 | 277 | 268 | 316 / 518 / 303 |
+| Codex | Rust | 357 | 432 | 492 | 31.5 | 35.2 | 644.5 | 159 | 230 | 204 | 389 / 437 / 515 |
+| Open Interpreter | Rust | 125 | 91 | 188 | 22.7 | 36.7 | 634.4 | 97 | 281 | 151 | 251 / 299 / 340 |
+| Continue CLI | Node | 1306 | 1120 | 1891 | 55.2 | 40.6 | 70.9 | 336 | 311 | 220 | 83 / 84 / 86 |
+| opencode | Bun | 1589 | 1995 | 3016 | 40.4 | 43.6 | 60.7 | 519 | 485 | 469 | 251 / 275 / 277 |
+| Kilo Code | Node | 9473 | 7142 | 11547 | 132.0 | 110.9 | 283.8 | 983 | 916 | 859 | 392 / 760 / 703 |
+| Aider | Python | 3676 | 2650 | 5305 | 198.6 | 122.9 | 198.1 | 338 | 319 | 292 | 690 / 606 / 525 |
+| Qwen Code | Node | 41218 | 29603 | 64164 | — | — | — | 966 | 966 | 1097 | 273 / 314 / 182 |
 
 An instant mock model answers every request with a tool call that reads the
 next 40 KB file, for 40 turns, so the context keeps growing. **Startup** is the
@@ -69,9 +69,9 @@ agent slow to start looked costly on every turn. CPU is user + sys time of the
 agent's whole process tree; peak memory is the largest resident set of that
 tree, sampled every 60 ms; install MB is what the pinned install puts on disk
 (Node and Python, where needed, aren't counted). Sorted by Linux CPU per turn.
-Raw files, with every run's numbers: [`results/overhead-20261228-174926.txt`](results/overhead-20261228-174926.txt)
-(macOS), [`results/overhead-20261228-170411.txt`](results/overhead-20261228-170411.txt)
-(Linux), and [`results/overhead-20261228-172636.txt`](results/overhead-20261228-172636.txt)
+Raw files, with every run's numbers: [`results/overhead-20270101-002145.txt`](results/overhead-20270101-002145.txt)
+(macOS), [`results/overhead-20270101-001102.txt`](results/overhead-20270101-001102.txt)
+(Linux), and [`results/overhead-20270101-004456.txt`](results/overhead-20270101-004456.txt)
 (Windows).
 
 What isn't quite like for like:
